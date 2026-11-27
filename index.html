@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es" class="locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#180b32">
+  <meta name="description" content="Invitación móvil a los XV años de Ximena.">
+  <title>Mis XV · Ximena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <symbol id="sparkle" viewBox="0 0 100 24">
+        <path d="M2 12c22 0 18-9 42-2 12 3 7 9-6 4C25 8 22 17 2 12Zm96 0c-22 0-18-9-42-2-12 3-7 9 6 4 13-6 16 3 36-2Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="m50 3 3.2 5.8L59 12l-5.8 3.2L50 21l-3.2-5.8L41 12l5.8-3.2Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="flower" viewBox="0 0 100 100">
+        <g stroke="#74236f" stroke-width="2">
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#df82cf" transform="rotate(72 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd" transform="rotate(144 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#df82cf" transform="rotate(216 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd" transform="rotate(288 50 50)"/>
+        </g>
+        <circle cx="50" cy="50" r="10" fill="#f0c55f"/>
+        <circle cx="50" cy="50" r="4" fill="#fff0a7"/>
+      </symbol>
+      <symbol id="bud" viewBox="0 0 70 110">
+        <path d="M35 106C29 77 30 49 36 27" stroke="#8b6a29" stroke-width="6" fill="none"/>
+        <path d="M35 67C16 59 9 39 20 28c21 6 26 20 15 39Z" fill="#c45ab8" stroke="#74236f" stroke-width="2"/>
+        <path d="M36 62C54 51 59 31 47 20c-20 8-22 27-11 42Z" fill="#dd83cf" stroke="#74236f" stroke-width="2"/>
+        <path d="M35 72C17 70 8 79 8 94c17 8 29-1 27-22Z" fill="#4f7b3e"/>
+        <path d="M36 72C53 69 62 78 63 91c-14 9-27 2-27-19Z" fill="#658f4b"/>
+      </symbol>
+      <symbol id="music-note" viewBox="0 0 24 24">
+        <path d="M9 18V5l11-2v13M9 8l11-2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <ellipse cx="6" cy="18" rx="3" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <ellipse cx="17" cy="16" rx="3" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Portada: se conserva bloqueada hasta que el invitado toca la ventana. -->
+  <section id="cover" class="cover" aria-label="Portada de la invitación">
+    <div class="cover-glow" aria-hidden="true"></div>
+    <div class="phone-scene">
+      <div class="cover-title">
+        <p>Mis XV años</p>
+        <h1>Ximena</h1>
+      </div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="tower" aria-hidden="true">
+        <span class="tower-roof"></span>
+        <span class="tower-wall"></span>
+        <span class="tower-window"></span>
+        <span class="tower-path"></span>
+      </div>
+      <div class="braid-fall" aria-hidden="true"></div>
+      <div class="window-ripple" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tap-label" aria-hidden="true">Toca la ventana</div>
+      <button class="cover-hitbox" id="openInvitation" aria-label="Toca la ventana para abrir la invitación"></button>
+    </div>
+    <button class="skip-intro" id="skipIntro">Toca para continuar</button>
+  </section>
+  <div class="white-wash" aria-hidden="true"></div>
+
+  <!-- Decoración global fija. -->
+  <div class="forest-background" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="corner corner-tl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
+  <div class="corner corner-tr" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
+  <div class="corner corner-bl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
+  <div class="corner corner-br" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
+  <div id="fireflies" class="fireflies" aria-hidden="true"></div>
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div id="scrollFlash" class="scroll-flash" aria-hidden="true"></div>
+
+  <main id="invitation">
+    <section class="scene hero" id="hero">
+      <p class="eyebrow gold reveal">Mis XV años</p>
+      <svg class="flourish reveal"><use href="#sparkle"></use></svg>
+      <div class="portrait-shell reveal">
+        <div class="portrait-glow"></div>
+        <div class="portrait-ring">
+          <img src="assets/retrato.png" alt="Retrato de Ximena">
+        </div>
+        <svg class="portrait-flower pf-a"><use href="#flower"></use></svg>
+        <svg class="portrait-flower pf-b"><use href="#flower"></use></svg>
+        <svg class="portrait-flower pf-c"><use href="#flower"></use></svg>
+      </div>
+      <h2 class="script-name gold reveal">Ximena</h2>
+      <p class="lead reveal">Quiero invitarte a celebrar<br>conmigo mis quince años</p>
+      <div class="date-pill reveal">Sábado 27 de marzo de 2027</div>
+    </section>
+
+    <!-- Travesía de partículas entre la bienvenida y el pergamino. -->
+    <div id="lightGate" class="light-gate" aria-hidden="true"></div>
+
+    <section class="family" id="family">
+      <div class="family-sticky">
+        <div class="braid braid-horizontal braid-family" aria-hidden="true"></div>
+        <article class="parchment family-parchment" id="familyParchment">
+          <div class="family-step">
+            <h2>Con la bendición de Dios<br>y el amor de mi familia</h2>
+          </div>
+          <div class="family-step">
+            <svg class="small-flourish"><use href="#sparkle"></use></svg>
+            <p class="paper-label">Mis padres</p>
+            <p>Laura Gómez<br>Andrés Rojas</p>
+          </div>
+          <div class="family-step">
+            <svg class="small-flourish"><use href="#sparkle"></use></svg>
+            <p class="paper-label">Mis padrinos</p>
+            <p>Marta Rojas<br>Carlos Gómez</p>
+          </div>
+          <svg class="blooming-flower" id="familyFlower" aria-hidden="true"><use href="#flower"></use></svg>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene countdown-scene" id="countdownScene">
+      <h2 class="section-title gold reveal">Faltan</h2>
+      <div class="count-days gold reveal"><strong id="countDays">120</strong><span>días</span></div>
+      <div class="count-small reveal">
+        <span><b id="countHours">00</b>Horas</span>
+        <span><b id="countMinutes">00</b>Min</span>
+        <span><b id="countSeconds">00</b>Seg</span>
+      </div>
+      <div class="date-flowers reveal" id="dateFlowers">
+        <div class="braid braid-horizontal" aria-hidden="true"></div>
+        <button class="date-flower" data-label="Día" aria-label="Descubrir el día"><svg><use href="#bud"></use></svg><span>27</span></button>
+        <button class="date-flower" data-label="Mes" aria-label="Descubrir el mes"><svg><use href="#bud"></use></svg><span>Marzo</span></button>
+        <button class="date-flower" data-label="Año" aria-label="Descubrir el año"><svg><use href="#bud"></use></svg><span>2027</span></button>
+      </div>
+      <article class="parchment date-card reveal">
+        <p id="datePrompt">Toca las flores para descubrir la fecha</p>
+        <strong id="fullDate">Sábado 27 de marzo de 2027</strong>
+      </article>
+      <button class="text-button" id="revealDate">Ver la fecha</button>
+      <p class="quote reveal">«Hay sueños que tardan quince años en florecer.»</p>
+    </section>
+
+    <section class="scene history" id="history">
+      <h2 class="section-title gold reveal">Mi historia</h2>
+      <svg class="flourish reveal"><use href="#sparkle"></use></svg>
+      <div class="photo-clothesline reveal">
+        <div class="braid braid-horizontal" aria-hidden="true"></div>
+        <button class="polaroid p1" data-photo="assets/historia-1.png" aria-label="Ver primera fotografía">
+          <img src="assets/historia-1.png" alt="Ximena celebrando su cumpleaños" loading="lazy">
+        </button>
+        <button class="polaroid p2" data-photo="assets/historia-2.png" aria-label="Ver segunda fotografía">
+          <img src="assets/historia-2.png" alt="Ximena con amigas" loading="lazy">
+        </button>
+        <button class="polaroid p3" data-photo="assets/historia-3.png" aria-label="Ver tercera fotografía">
+          <img src="assets/historia-3.png" alt="Tres amigas en familia" loading="lazy">
+        </button>
+      </div>
+      <p class="lead history-copy reveal">Desde niña soñé con este día<br>y hoy quiero vivirlo a tu lado</p>
+    </section>
+
+    <section class="scene paper-stack" id="places">
+      <div class="vertical-braid" aria-hidden="true"></div>
+      <article class="parchment info-card reveal">
+        <svg class="card-flower"><use href="#flower"></use></svg>
+        <h2>Misa de acción<br>de gracias</h2>
+        <svg class="small-flourish"><use href="#sparkle"></use></svg>
+        <p class="info-time">5:00 p. m.</p>
+        <p class="info-place">Parroquia San José</p>
+        <a class="primary-button" href="https://www.google.com/maps/search/?api=1&query=Parroquia%20San%20Jos%C3%A9" target="_blank" rel="noopener">Cómo llegar</a>
+      </article>
+      <article class="parchment info-card reveal">
+        <svg class="card-flower alternate"><use href="#flower"></use></svg>
+        <h2>Recepción</h2>
+        <svg class="small-flourish"><use href="#sparkle"></use></svg>
+        <p class="info-time">7:00 p. m.</p>
+        <p class="info-place">Hacienda Los Sauces</p>
+        <a class="primary-button" href="https://www.google.com/maps/search/?api=1&query=Hacienda%20Los%20Sauces" target="_blank" rel="noopener">Cómo llegar</a>
+      </article>
+    </section>
+
+    <section class="scene itinerary" id="itinerary">
+      <h2 class="section-title gold reveal">Mi itinerario</h2>
+      <svg class="flourish reveal"><use href="#sparkle"></use></svg>
+      <div class="timeline">
+        <div class="timeline-braid" aria-hidden="true"></div>
+        <div class="timeline-item"><svg><use href="#bud"></use></svg><p><strong>5:00 p. m.</strong>Misa</p></div>
+        <div class="timeline-item"><svg><use href="#bud"></use></svg><p><strong>7:00 p. m.</strong>Recepción</p></div>
+        <div class="timeline-item"><svg><use href="#bud"></use></svg><p><strong>8:00 p. m.</strong>Vals</p></div>
+        <div class="timeline-item"><svg><use href="#bud"></use></svg><p><strong>9:00 p. m.</strong>Cena</p></div>
+        <div class="timeline-item"><svg><use href="#bud"></use></svg><p><strong>10:00 p. m.</strong>Baile</p></div>
+      </div>
+    </section>
+
+    <section class="scene paper-stack details" id="details">
+      <div class="vertical-braid left" aria-hidden="true"></div>
+      <article class="parchment info-card reveal">
+        <h2>Código de vestimenta</h2>
+        <svg class="small-flourish"><use href="#sparkle"></use></svg>
+        <p>Elegante</p>
+        <div class="swatches" aria-label="Paleta sugerida"><i></i><i></i><i></i><i></i></div>
+      </article>
+      <article class="parchment info-card reveal">
+        <h2>Regalos</h2>
+        <svg class="small-flourish"><use href="#sparkle"></use></svg>
+        <p>Lluvia de sobres</p>
+      </article>
+      <article class="parchment info-card reveal">
+        <h2>Para tener en cuenta</h2>
+        <svg class="small-flourish"><use href="#sparkle"></use></svg>
+        <p>Hay parqueadero en el lugar</p>
+      </article>
+    </section>
+
+    <section class="scene wishes" id="wishes">
+      <h2 class="section-title gold reveal">Pon una flor<br>en la trenza</h2>
+      <div class="wish-stage reveal" id="wishStage">
+        <div class="braid wish-braid" aria-hidden="true"></div>
+        <span class="wish-anchor" style="--x:16%;--y:58%"></span>
+        <span class="wish-anchor" style="--x:37%;--y:60%"></span>
+        <span class="wish-anchor" style="--x:59%;--y:60%"></span>
+        <span class="wish-anchor" style="--x:80%;--y:58%"></span>
+        <span class="wish-anchor" style="--x:49%;--y:78%"></span>
+        <button id="wishFlower" class="wish-flower" aria-label="Poner una flor y pedir un deseo"><svg><use href="#flower"></use></svg></button>
+        <div id="flyingFlower" class="flying-flower" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
+      </div>
+      <svg class="flourish"><use href="#sparkle"></use></svg>
+      <p class="lead reveal">Toca la flor y pide un<br>deseo para la quinceañera</p>
+      <p class="wish-result gold" id="wishResult" aria-live="polite"></p>
+      <button class="text-button" id="wishButton">Poner mi flor</button>
+    </section>
+
+    <section class="scene rsvp" id="rsvp">
+      <div class="braid braid-horizontal rsvp-braid" aria-hidden="true"></div>
+      <article class="parchment rsvp-card reveal">
+        <h2 class="script-heading">Confirma<br>tu asistencia</h2>
+        <svg class="small-flourish"><use href="#sparkle"></use></svg>
+        <a class="primary-button" id="rsvpButton" href="https://wa.me/573000000000?text=Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Ximena" target="_blank" rel="noopener">Confirmar asistencia</a>
+        <small>Por favor confirma antes del 19 de enero</small>
+      </article>
+    </section>
+
+    <section class="closing" id="closing">
+      <img src="assets/cierre.png" alt="Ximena de espaldas entre un bosque de pinos" loading="lazy">
+      <div class="closing-shade"></div>
+      <div class="closing-content top">
+        <h2 class="gold">Mis sueños<br>brillan contigo</h2>
+      </div>
+      <div class="closing-content bottom">
+        <p class="script-name gold">Ximena</p>
+        <small>Invitación digital para su celebración</small>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="photoViewer" class="photo-viewer">
+    <button id="closeViewer" aria-label="Cerrar fotografía">×</button>
+    <figure><img id="viewerImage" alt=""></figure>
+  </dialog>
+
+  <button id="musicButton" class="music-button" aria-label="Activar música ambiental" aria-pressed="false">
+    <svg><use href="#music-note"></use></svg>
+  </button>
+
+  <script src="main.js"></script>
+</body>
+</html>
