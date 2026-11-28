@@ -44,7 +44,7 @@
     </defs>
   </svg>
 
-  <!-- Portada: se conserva bloqueada hasta que el invitado toca la ventana. -->
+  <!-- La carta se abre antes de mostrar la invitación. -->
   <section id="cover" class="cover" aria-label="Portada de la invitación">
     <div class="cover-glow" aria-hidden="true"></div>
     <div class="phone-scene">
@@ -52,17 +52,14 @@
         <p>Mis XV años</p>
         <h1>Ximena</h1>
       </div>
-      <div class="moon" aria-hidden="true"></div>
-      <div class="tower" aria-hidden="true">
-        <span class="tower-roof"></span>
-        <span class="tower-wall"></span>
-        <span class="tower-window"></span>
-        <span class="tower-path"></span>
-      </div>
-      <div class="braid-fall" aria-hidden="true"></div>
-      <div class="window-ripple" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="tap-label" aria-hidden="true">Toca la ventana</div>
-      <button class="cover-hitbox" id="openInvitation" aria-label="Toca la ventana para abrir la invitación"></button>
+      <button class="envelope" id="openInvitation" aria-label="Abrir la carta de invitación">
+        <span class="envelope-back" aria-hidden="true"></span>
+        <span class="letter" aria-hidden="true"><span>Una invitación<br>para ti</span><strong>Mis XV</strong></span>
+        <span class="envelope-front" aria-hidden="true"></span>
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-seal" aria-hidden="true">✦</span>
+      </button>
+      <p class="tap-label">Toca la carta para abrirla</p>
     </div>
     <button class="skip-intro" id="skipIntro">Toca para continuar</button>
   </section>
@@ -219,12 +216,16 @@
     <section class="scene wishes" id="wishes">
       <h2 class="section-title gold reveal">Pon una flor<br>en la trenza</h2>
       <div class="wish-stage reveal" id="wishStage">
-        <div class="braid wish-braid" aria-hidden="true"></div>
-        <span class="wish-anchor" style="--x:16%;--y:58%"></span>
-        <span class="wish-anchor" style="--x:37%;--y:60%"></span>
-        <span class="wish-anchor" style="--x:59%;--y:60%"></span>
-        <span class="wish-anchor" style="--x:80%;--y:58%"></span>
-        <span class="wish-anchor" style="--x:49%;--y:78%"></span>
+        <svg class="wish-braid" viewBox="0 0 400 290" preserveAspectRatio="none" aria-hidden="true">
+          <path class="wish-braid-shadow" d="M-35 188 C25 206 50 176 95 179 S155 200 200 172 S260 155 300 162 S365 165 435 125"/>
+          <path class="wish-braid-base" d="M-35 188 C25 206 50 176 95 179 S155 200 200 172 S260 155 300 162 S365 165 435 125"/>
+          <path class="wish-braid-weave" d="M-35 188 C25 206 50 176 95 179 S155 200 200 172 S260 155 300 162 S365 165 435 125"/>
+        </svg>
+        <span class="wish-anchor" style="--x:10%;--y:65%" aria-hidden="true"><svg><use href="#flower"></use></svg></span>
+        <span class="wish-anchor" style="--x:28%;--y:62%" aria-hidden="true"><svg><use href="#flower"></use></svg></span>
+        <span class="wish-anchor" style="--x:50%;--y:59%" aria-hidden="true"><svg><use href="#flower"></use></svg></span>
+        <span class="wish-anchor" style="--x:72%;--y:56%" aria-hidden="true"><svg><use href="#flower"></use></svg></span>
+        <span class="wish-anchor" style="--x:90%;--y:52%" aria-hidden="true"><svg><use href="#flower"></use></svg></span>
         <button id="wishFlower" class="wish-flower" aria-label="Poner una flor y pedir un deseo"><svg><use href="#flower"></use></svg></button>
         <div id="flyingFlower" class="flying-flower" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
       </div>

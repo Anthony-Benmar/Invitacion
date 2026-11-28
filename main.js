@@ -32,7 +32,7 @@
     }
   }
 
-  // La portada usa una animación CSS para la trenza y un fundido blanco final.
+  // La carta se abre y deja salir la hoja antes del fundido hacia la invitación.
   function finishOpening() {
     body.classList.remove("locked");
     html.classList.remove("locked");
