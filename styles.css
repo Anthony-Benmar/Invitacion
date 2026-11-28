@@ -497,6 +497,19 @@ body.locked .corner, body.locked .music-button { visibility: hidden; }
 }
 .music-button svg { width: 22px; height: 22px; }
 .music-button.on { box-shadow: 0 0 18px #f0c76c99; }
+.music-status:not(:empty) {
+  position: fixed;
+  z-index: 100;
+  right: 68px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: min(250px, 70vw);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--cream);
+  background: #2a1158;
+  font-size: 16px;
+}
 .fireflies { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .firefly { position: absolute; width: var(--size); height: var(--size); left: var(--x); top: var(--y); border-radius: 50%; background: radial-gradient(circle, #fffbdc, #ffd268 35%, transparent 70%); opacity: 0; animation: firefly var(--duration) ease-in-out var(--delay) infinite; }
 @keyframes firefly {

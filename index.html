@@ -263,7 +263,9 @@
     <figure><img id="viewerImage" alt=""></figure>
   </dialog>
 
-  <button id="musicButton" class="music-button" aria-label="Activar música ambiental" aria-pressed="false">
+  <audio id="backgroundMusic" src="assets/musica.mp3" preload="metadata" loop></audio>
+  <p id="musicStatus" class="music-status" role="status"></p>
+  <button id="musicButton" class="music-button" aria-label="Activar música" aria-pressed="false">
     <svg><use href="#music-note"></use></svg>
   </button>
 

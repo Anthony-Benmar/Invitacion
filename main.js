@@ -247,59 +247,40 @@
   wishFlower.addEventListener("click", placeWish);
   wishButton.addEventListener("click", placeWish);
 
-  // Música ambiental sintetizada localmente. No requiere un archivo de audio.
+  // La música empieza al abrir la carta, respetando las restricciones móviles.
+  const backgroundMusic = document.querySelector("#backgroundMusic");
   const musicButton = document.querySelector("#musicButton");
-  let audioContext = null;
-  let musicTimer = null;
-  let musicOn = false;
+  const musicStatus = document.querySelector("#musicStatus");
 
-  function playChime() {
-    if (!audioContext || !musicOn) return;
-    const notes = [261.63, 329.63, 392, 523.25];
-    notes.forEach((frequency, index) => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      const start = audioContext.currentTime + index * .15;
-      gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(.025, start + .08);
-      gain.gain.exponentialRampToValueAtTime(.0001, start + 2.2);
-      oscillator.connect(gain).connect(audioContext.destination);
-      oscillator.start(start);
-      oscillator.stop(start + 2.3);
+  function startAmbient() {
+    backgroundMusic.play().catch((error) => {
+      if (error.name === "AbortError" && backgroundMusic.paused) return;
+      console.error("No se pudo reproducir la música:", error);
+      musicStatus.textContent = "No se pudo reproducir la música. Toca el botón para intentarlo de nuevo.";
     });
   }
 
-  function startAmbient() {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) {
-      musicButton.hidden = true;
-      return;
-    }
-    if (!audioContext) audioContext = new AudioContextClass();
-    audioContext.resume();
-    musicOn = true;
+  backgroundMusic.addEventListener("play", () => {
+    musicStatus.textContent = "";
     musicButton.classList.add("on");
     musicButton.setAttribute("aria-pressed", "true");
-    playChime();
-    clearInterval(musicTimer);
-    musicTimer = setInterval(playChime, 6500);
-  }
-
-  function stopAmbient() {
-    musicOn = false;
-    clearInterval(musicTimer);
+    musicButton.setAttribute("aria-label", "Pausar música");
+  });
+  backgroundMusic.addEventListener("pause", () => {
     musicButton.classList.remove("on");
     musicButton.setAttribute("aria-pressed", "false");
-  }
+    musicButton.setAttribute("aria-label", "Activar música");
+  });
+  backgroundMusic.addEventListener("error", () => {
+    musicStatus.textContent = "No se pudo cargar la música.";
+  });
 
   musicButton.addEventListener("click", () => {
-    if (musicOn) stopAmbient();
+    if (!backgroundMusic.paused) backgroundMusic.pause();
     else startAmbient();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && musicOn) stopAmbient();
+    if (document.hidden && !backgroundMusic.paused) backgroundMusic.pause();
   });
 
   // Canvas de transición: flores y luciérnagas avanzan con el progreso del gate.
