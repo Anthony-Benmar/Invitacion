@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#180b32">
+  <meta name="theme-color" content="#09163d">
   <meta name="description" content="Invitación móvil a los XV años de Ximena.">
   <title>Mis XV · Ximena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,22 +19,22 @@
         <path d="m50 3 3.2 5.8L59 12l-5.8 3.2L50 21l-3.2-5.8L41 12l5.8-3.2Z" fill="currentColor"/>
       </symbol>
       <symbol id="flower" viewBox="0 0 100 100">
-        <g stroke="#74236f" stroke-width="2">
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#df82cf" transform="rotate(72 50 50)"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd" transform="rotate(144 50 50)"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#df82cf" transform="rotate(216 50 50)"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd" transform="rotate(288 50 50)"/>
+        <g stroke="#cbd8ff" stroke-width="2">
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#f8faff"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#dfe7ff" transform="rotate(72 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#f8faff" transform="rotate(144 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#dfe7ff" transform="rotate(216 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#f8faff" transform="rotate(288 50 50)"/>
         </g>
-        <circle cx="50" cy="50" r="10" fill="#f0c55f"/>
-        <circle cx="50" cy="50" r="4" fill="#fff0a7"/>
+        <circle cx="50" cy="50" r="10" fill="#9fb4ef"/>
+        <circle cx="50" cy="50" r="4" fill="#fff"/>
       </symbol>
       <symbol id="bud" viewBox="0 0 70 110">
-        <path d="M35 106C29 77 30 49 36 27" stroke="#8b6a29" stroke-width="6" fill="none"/>
-        <path d="M35 67C16 59 9 39 20 28c21 6 26 20 15 39Z" fill="#c45ab8" stroke="#74236f" stroke-width="2"/>
-        <path d="M36 62C54 51 59 31 47 20c-20 8-22 27-11 42Z" fill="#dd83cf" stroke="#74236f" stroke-width="2"/>
-        <path d="M35 72C17 70 8 79 8 94c17 8 29-1 27-22Z" fill="#4f7b3e"/>
-        <path d="M36 72C53 69 62 78 63 91c-14 9-27 2-27-19Z" fill="#658f4b"/>
+        <path d="M35 106C29 77 30 49 36 27" stroke="#a9bbed" stroke-width="6" fill="none"/>
+        <path d="M35 67C16 59 9 39 20 28c21 6 26 20 15 39Z" fill="#f8faff" stroke="#cbd8ff" stroke-width="2"/>
+        <path d="M36 62C54 51 59 31 47 20c-20 8-22 27-11 42Z" fill="#dfe7ff" stroke="#cbd8ff" stroke-width="2"/>
+        <path d="M35 72C17 70 8 79 8 94c17 8 29-1 27-22Z" fill="#53699e"/>
+        <path d="M36 72C53 69 62 78 63 91c-14 9-27 2-27-19Z" fill="#7186bd"/>
       </symbol>
       <symbol id="music-note" viewBox="0 0 24 24">
         <path d="M9 18V5l11-2v13M9 8l11-2" fill="none" stroke="currentColor" stroke-width="1.7"/>
@@ -52,30 +52,26 @@
         <p>Mis XV años</p>
         <h1>Ximena</h1>
       </div>
-      <button class="envelope" id="openInvitation" aria-label="Abrir la carta de invitación">
-        <span class="envelope-back" aria-hidden="true"></span>
-        <span class="letter" aria-hidden="true"><span>Una invitación<br>para ti</span><strong>Mis XV</strong></span>
-        <span class="envelope-front" aria-hidden="true"></span>
-        <span class="envelope-flap" aria-hidden="true"></span>
-        <span class="envelope-seal" aria-hidden="true">✦</span>
+      <button class="door" id="openInvitation" aria-label="Abrir la puerta de la invitación">
+        <span class="door-frame" aria-hidden="true"></span>
+        <span class="door-inner-glow" aria-hidden="true"></span>
+        <span class="door-panel" aria-hidden="true">
+          <span class="door-panel-inset"></span>
+          <span class="door-knob"></span>
+        </span>
       </button>
-      <p class="tap-label">Toca la carta para abrirla</p>
+      <p class="tap-label">Toca la puerta para entrar</p>
     </div>
     <button class="skip-intro" id="skipIntro">Toca para continuar</button>
   </section>
   <div class="white-wash" aria-hidden="true"></div>
 
-  <!-- Decoración global fija. -->
-  <div class="forest-background" aria-hidden="true">
-    <span></span><span></span><span></span>
-  </div>
+  <div class="forest-background" aria-hidden="true"></div>
   <div class="corner corner-tl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-tr" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-bl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-br" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div id="fireflies" class="fireflies" aria-hidden="true"></div>
-  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
-  <div id="scrollFlash" class="scroll-flash" aria-hidden="true"></div>
 
   <main id="invitation">
     <section class="scene hero" id="hero">
@@ -94,9 +90,6 @@
       <p class="lead reveal">Quiero invitarte a celebrar<br>conmigo mis quince años</p>
       <div class="date-pill reveal">Sábado 27 de marzo de 2027</div>
     </section>
-
-    <!-- Travesía de partículas entre la bienvenida y el pergamino. -->
-    <div id="lightGate" class="light-gate" aria-hidden="true"></div>
 
     <section class="family" id="family">
       <div class="family-sticky">
@@ -257,6 +250,10 @@
       </div>
     </section>
   </main>
+
+  <button class="next-section-button" id="nextSection" type="button" aria-label="Ir a la siguiente sección">
+    Siguiente <span aria-hidden="true">↓</span>
+  </button>
 
   <dialog id="photoViewer" class="photo-viewer">
     <button id="closeViewer" aria-label="Cerrar fotografía">×</button>

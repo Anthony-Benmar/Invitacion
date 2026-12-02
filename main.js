@@ -9,7 +9,30 @@
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   const cover = document.querySelector("#cover");
   const wash = document.querySelector(".white-wash");
+  const nextSectionButton = document.querySelector("#nextSection");
+  const navigationSections = ["#hero", "#family", "#countdownScene", "#history", "#places", "#itinerary", "#details", "#wishes", "#rsvp", "#closing"]
+    .map((selector) => document.querySelector(selector));
   let opened = false;
+
+  function currentSectionIndex() {
+    let activeIndex = 0;
+    navigationSections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= innerHeight * .4) activeIndex = index;
+    });
+    return activeIndex;
+  }
+
+  function updateNextSectionButton() {
+    nextSectionButton.hidden = currentSectionIndex() >= navigationSections.length - 1;
+  }
+
+  nextSectionButton.addEventListener("click", () => {
+    const nextSection = navigationSections[currentSectionIndex() + 1];
+    if (!nextSection) return;
+    nextSectionButton.disabled = true;
+    nextSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    setTimeout(() => { nextSectionButton.disabled = false; }, reducedMotion ? 0 : 900);
+  });
 
   function vibrate(pattern) {
     if ("vibrate" in navigator) navigator.vibrate(pattern);
@@ -40,6 +63,7 @@
     cover.classList.add("is-hidden");
     window.scrollTo(0, 0);
     revealVisible();
+    updateNextSectionButton();
   }
 
   function openInvitation() {
@@ -283,110 +307,12 @@
     if (document.hidden && !backgroundMusic.paused) backgroundMusic.pause();
   });
 
-  // Canvas de transición: flores y luciérnagas avanzan con el progreso del gate.
-  const gate = document.querySelector("#lightGate");
-  const canvas = document.querySelector("#particleCanvas");
-  const canvasContext = canvas.getContext("2d");
-  const scrollFlash = document.querySelector("#scrollFlash");
-  const transitionFlowers = [];
-  const flowerCanvas = document.createElement("canvas");
-  flowerCanvas.width = flowerCanvas.height = 100;
-  const flowerContext = flowerCanvas.getContext("2d");
-  flowerContext.translate(50, 50);
-  for (let petal = 0; petal < 5; petal += 1) {
-    flowerContext.save();
-    flowerContext.rotate(petal * Math.PI * 2 / 5);
-    flowerContext.fillStyle = petal % 2 ? "#de83d0" : "#bd55ad";
-    flowerContext.beginPath();
-    flowerContext.ellipse(0, -23, 14, 25, 0, 0, Math.PI * 2);
-    flowerContext.fill();
-    flowerContext.restore();
-  }
-  flowerContext.fillStyle = "#f2c75d";
-  flowerContext.beginPath();
-  flowerContext.arc(0, 0, 9, 0, Math.PI * 2);
-  flowerContext.fill();
-  for (let index = 0; index < 26; index += 1) {
-    transitionFlowers.push({
-      x: .08 + Math.random() * .84,
-      start: Math.random() * .45,
-      span: .3 + Math.random() * .3,
-      size: .08 + Math.random() * .1,
-      rotation: Math.random() * Math.PI * 2,
-      drift: -35 + Math.random() * 70
-    });
-  }
-  let transitionRaf = null;
-  let transitionConsumed = false;
-
-  function resizeCanvas() {
-    const ratio = Math.min(devicePixelRatio || 1, 1.25);
-    canvas.width = innerWidth * ratio;
-    canvas.height = innerHeight * ratio;
-    canvasContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-  }
-
-  function gateProgress() {
-    const rect = gate.getBoundingClientRect();
-    return clamp((innerHeight - rect.top) / (rect.height + innerHeight));
-  }
-
-  function drawTransition(progress) {
-    resizeCanvas();
-    canvas.style.display = "block";
-    scrollFlash.style.display = "block";
-    canvasContext.clearRect(0, 0, innerWidth, innerHeight);
-    const minimum = Math.min(innerWidth, innerHeight);
-    transitionFlowers.forEach((flower, index) => {
-      const local = clamp((progress - flower.start) / flower.span);
-      if (!local) return;
-      const width = minimum * flower.size * (1 + local ** 2 * 3.3);
-      const x = flower.x * innerWidth + Math.sin(local * 4 + index) * flower.drift * (1 - local / 2);
-      const y = innerHeight + width - (innerHeight * 1.3 + width) * local ** .85;
-      canvasContext.save();
-      canvasContext.translate(x, y);
-      canvasContext.rotate(flower.rotation + local * (index % 2 ? 2 : -2));
-      canvasContext.globalAlpha = clamp(local / .12, 0, .9);
-      canvasContext.drawImage(flowerCanvas, -width / 2, -width / 2, width, width);
-      canvasContext.restore();
-    });
-    const white = clamp((progress - .36) / .2);
-    scrollFlash.style.opacity = white * white * (3 - 2 * white);
-  }
-
-  function updateTransition() {
-    transitionRaf = null;
-    if (reducedMotion || body.classList.contains("locked") || transitionConsumed) return;
-    const progress = gateProgress();
-    if (progress <= .002) {
-      canvas.style.display = "none";
-      scrollFlash.style.display = "none";
-      return;
-    }
-    drawTransition(progress);
-    if (progress >= .57) {
-      transitionConsumed = true;
-      scrollFlash.style.opacity = "1";
-      family.scrollIntoView({ behavior: "instant", block: "start" });
-      setTimeout(() => { scrollFlash.style.opacity = "0"; }, 260);
-      setTimeout(() => {
-        canvas.style.display = "none";
-        scrollFlash.style.display = "none";
-      }, 1900);
-    }
-  }
-
-  function queueTransition() {
-    if (!transitionRaf) transitionRaf = requestAnimationFrame(updateTransition);
-  }
-
   window.addEventListener("scroll", () => {
     queueFamilyUpdate();
-    queueTransition();
+    updateNextSectionButton();
   }, { passive: true });
   window.addEventListener("resize", () => {
     queueFamilyUpdate();
-    queueTransition();
   });
 
   createFireflies();
