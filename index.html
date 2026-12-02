@@ -52,27 +52,30 @@
         <p>Mis XV años</p>
         <h1>Ximena</h1>
       </div>
-      <button class="door" id="openInvitation" aria-label="Abrir la puerta de la invitación">
-        <span class="door-frame" aria-hidden="true"></span>
+      <button class="door" id="openInvitation" aria-label="Abrir las puertas de la invitación">
         <span class="door-inner-glow" aria-hidden="true"></span>
-        <span class="door-panel" aria-hidden="true">
+        <span class="door-leaf door-left" aria-hidden="true">
           <span class="door-panel-inset"></span>
-          <span class="door-knob"></span>
+          <span class="door-knob door-knob-left"></span>
+        </span>
+        <span class="door-leaf door-right" aria-hidden="true">
+          <span class="door-panel-inset"></span>
+          <span class="door-knob door-knob-right"></span>
         </span>
       </button>
-      <p class="tap-label">Toca la puerta para entrar</p>
+      <p class="tap-label">Toca las puertas para entrar</p>
     </div>
     <button class="skip-intro" id="skipIntro">Toca para continuar</button>
   </section>
   <div class="white-wash" aria-hidden="true"></div>
 
-  <div class="forest-background" aria-hidden="true"></div>
+  <div class="forest-background" aria-hidden="true">
+    <img src="assets/fondo-invitacion.jpg" alt="">
+  </div>
   <div class="corner corner-tl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-tr" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-bl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-br" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
-  <div id="fireflies" class="fireflies" aria-hidden="true"></div>
-
   <main id="invitation">
     <section class="scene hero" id="hero">
       <p class="eyebrow gold reveal">Mis XV años</p>
@@ -233,7 +236,7 @@
       <article class="parchment rsvp-card reveal">
         <h2 class="script-heading">Confirma<br>tu asistencia</h2>
         <svg class="small-flourish"><use href="#sparkle"></use></svg>
-        <a class="primary-button" id="rsvpButton" href="https://wa.me/573000000000?text=Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Ximena" target="_blank" rel="noopener">Confirmar asistencia</a>
+        <button class="primary-button" id="openRsvpDialog" type="button" aria-haspopup="dialog" aria-controls="rsvpDialog">Confirmar asistencia</button>
         <small>Por favor confirma antes del 19 de enero</small>
       </article>
     </section>
@@ -258,6 +261,31 @@
   <dialog id="photoViewer" class="photo-viewer">
     <button id="closeViewer" aria-label="Cerrar fotografía">×</button>
     <figure><img id="viewerImage" alt=""></figure>
+  </dialog>
+
+  <dialog id="rsvpDialog" class="rsvp-dialog" aria-labelledby="rsvpDialogTitle">
+    <form id="rsvpForm" class="rsvp-form" data-whatsapp-url="https://wa.me/573000000000">
+      <button class="dialog-close" id="closeRsvpDialog" type="button" aria-label="Cerrar formulario">×</button>
+      <p class="paper-label">Mis XV años</p>
+      <h2 class="rsvp-dialog-title" id="rsvpDialogTitle">Confirma tu asistencia</h2>
+      <p class="rsvp-dialog-intro">Por favor responde antes del 19 de enero.</p>
+      <label class="rsvp-field" for="guestName">Nombre completo
+        <input id="guestName" name="guestName" type="text" autocomplete="name" maxlength="100" required autofocus>
+      </label>
+      <fieldset class="attendance-fieldset">
+        <legend>¿Podrás acompañarnos?</legend>
+        <label><input type="radio" name="attendance" value="yes" required> Sí, asistiré</label>
+        <label><input type="radio" name="attendance" value="no" required> No podré asistir</label>
+      </fieldset>
+      <label class="rsvp-field" id="guestCountGroup" for="guestCount" hidden>¿Cuántas personas asistirán, incluyéndote?
+        <input id="guestCount" name="guestCount" type="number" min="1" step="1" inputmode="numeric">
+      </label>
+      <label class="rsvp-field" for="rsvpNote">Mensaje adicional <span>(opcional)</span>
+        <textarea id="rsvpNote" name="rsvpNote" rows="3" maxlength="300" placeholder="Alergias o algún detalle que debamos saber"></textarea>
+      </label>
+      <button class="primary-button rsvp-submit" type="submit">Enviar confirmación por WhatsApp</button>
+      <p class="rsvp-privacy">Se abrirá WhatsApp con tu respuesta lista. No guardamos tus datos en esta página.</p>
+    </form>
   </dialog>
 
   <audio id="backgroundMusic" src="assets/musica.mp3" preload="metadata" loop></audio>

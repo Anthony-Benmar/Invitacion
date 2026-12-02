@@ -38,24 +38,7 @@
     if ("vibrate" in navigator) navigator.vibrate(pattern);
   }
 
-  function createFireflies() {
-    if (reducedMotion) return;
-    const root = document.querySelector("#fireflies");
-    for (let index = 0; index < 18; index += 1) {
-      const light = document.createElement("i");
-      light.className = "firefly";
-      light.style.setProperty("--x", `${8 + Math.random() * 84}%`);
-      light.style.setProperty("--y", `${10 + Math.random() * 80}%`);
-      light.style.setProperty("--size", `${6 + Math.random() * 8}px`);
-      light.style.setProperty("--dx", `${-35 + Math.random() * 70}px`);
-      light.style.setProperty("--dy", `${-45 + Math.random() * 90}px`);
-      light.style.setProperty("--duration", `${9 + Math.random() * 9}s`);
-      light.style.setProperty("--delay", `${-Math.random() * 16}s`);
-      root.append(light);
-    }
-  }
-
-  // La carta se abre y deja salir la hoja antes del fundido hacia la invitación.
+  // Las puertas se abren antes del fundido hacia la invitación.
   function finishOpening() {
     body.classList.remove("locked");
     html.classList.remove("locked");
@@ -194,6 +177,51 @@
     photoTrigger?.focus({ preventScroll: true });
   });
 
+  const rsvpDialog = document.querySelector("#rsvpDialog");
+  const rsvpForm = document.querySelector("#rsvpForm");
+  const guestCountGroup = document.querySelector("#guestCountGroup");
+  const guestCount = document.querySelector("#guestCount");
+
+  document.querySelector("#openRsvpDialog").addEventListener("click", () => rsvpDialog.showModal());
+  document.querySelector("#closeRsvpDialog").addEventListener("click", () => rsvpDialog.close());
+  rsvpDialog.addEventListener("click", (event) => {
+    if (event.target === rsvpDialog) rsvpDialog.close();
+  });
+
+  rsvpForm.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      const willAttend = radio.value === "yes";
+      guestCountGroup.hidden = !willAttend;
+      guestCount.required = willAttend;
+      guestCount.value = willAttend ? "1" : "";
+    });
+  });
+
+  rsvpForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(rsvpForm);
+    const fullName = String(formData.get("guestName")).trim();
+    const attendance = formData.get("attendance");
+    const count = String(formData.get("guestCount") || "");
+    const note = String(formData.get("rsvpNote") || "").trim();
+    const message = [
+      "Hola, quiero responder a la invitación de los XV de Ximena.",
+      `Nombre: ${fullName}.`,
+      attendance === "yes"
+        ? `Sí asistiré con ${count} ${count === "1" ? "persona" : "personas"}.`
+        : "No podré asistir."
+    ];
+    if (note) message.push(`Mensaje adicional: ${note}`);
+
+    const whatsappUrl = new URL(rsvpForm.dataset.whatsappUrl);
+    whatsappUrl.searchParams.set("text", message.join("\n"));
+    window.open(whatsappUrl.toString(), "_blank", "noopener,noreferrer");
+    rsvpDialog.close();
+    rsvpForm.reset();
+    guestCountGroup.hidden = true;
+    guestCount.required = false;
+  });
+
   // Los capullos de la línea de tiempo florecen al cruzar el centro.
   const timelineItems = [...document.querySelectorAll(".timeline-item")];
   const timelineObserver = new IntersectionObserver((entries) => {
@@ -271,7 +299,7 @@
   wishFlower.addEventListener("click", placeWish);
   wishButton.addEventListener("click", placeWish);
 
-  // La música empieza al abrir la carta, respetando las restricciones móviles.
+  // La música empieza al abrir las puertas, respetando las restricciones móviles.
   const backgroundMusic = document.querySelector("#backgroundMusic");
   const musicButton = document.querySelector("#musicButton");
   const musicStatus = document.querySelector("#musicStatus");
@@ -315,6 +343,5 @@
     queueFamilyUpdate();
   });
 
-  createFireflies();
   observeReveals();
 })();
