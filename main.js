@@ -91,34 +91,6 @@
     });
   }
 
-  // Pergamino familiar sticky: el capullo florece según el progreso vertical.
-  const family = document.querySelector("#family");
-  const familySteps = [...document.querySelectorAll(".family-step")];
-  const familyFlower = document.querySelector("#familyFlower");
-  let familyRaf = null;
-  let familyProgress = 0;
-
-  function updateFamily() {
-    familyRaf = null;
-    if (reducedMotion) return;
-    const rect = family.getBoundingClientRect();
-    const travel = rect.height - innerHeight;
-    const target = clamp(travel ? -rect.top / travel : 1);
-    familyProgress += (target - familyProgress) * .18;
-    familySteps.forEach((step, index) => {
-      step.classList.toggle("on", familyProgress >= index * .28 + .06);
-    });
-    const flowerAmount = clamp((familyProgress - .5) / .3);
-    familyFlower.style.opacity = flowerAmount;
-    familyFlower.style.transform = `scale(${.55 + flowerAmount * .45}) rotate(${flowerAmount * 12}deg)`;
-    familyFlower.classList.toggle("open", flowerAmount > .9);
-    if (Math.abs(target - familyProgress) > .001) familyRaf = requestAnimationFrame(updateFamily);
-  }
-
-  function queueFamilyUpdate() {
-    if (!familyRaf) familyRaf = requestAnimationFrame(updateFamily);
-  }
-
   // Las tres flores revelan fecha/día de manera progresiva.
   const dateButtons = [...document.querySelectorAll(".date-flower")];
   const dateCard = document.querySelector(".date-card");
@@ -336,12 +308,8 @@
   });
 
   window.addEventListener("scroll", () => {
-    queueFamilyUpdate();
     updateNextSectionButton();
   }, { passive: true });
-  window.addEventListener("resize", () => {
-    queueFamilyUpdate();
-  });
 
   observeReveals();
 })();
