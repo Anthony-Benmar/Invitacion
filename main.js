@@ -155,19 +155,6 @@
     dateButtons.forEach((button, index) => setTimeout(() => openDateFlower(button), reducedMotion ? 0 : index * 220));
   });
 
-  // Contador hasta las 8:00 p. m. en Calca, Perú.
-  const eventDate = new Date("2026-12-20T20:00:00-05:00").getTime();
-  const pad = (number) => String(number).padStart(2, "0");
-  function updateCountdown() {
-    const remaining = Math.max(0, eventDate - Date.now());
-    document.querySelector("#countDays").textContent = Math.floor(remaining / 86400000);
-    document.querySelector("#countHours").textContent = pad(Math.floor(remaining % 86400000 / 3600000));
-    document.querySelector("#countMinutes").textContent = pad(Math.floor(remaining % 3600000 / 60000));
-    document.querySelector("#countSeconds").textContent = pad(Math.floor(remaining % 60000 / 1000));
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
   // Galería con <dialog> y restauración automática del foco.
   const viewer = document.querySelector("#photoViewer");
   const viewerImage = document.querySelector("#viewerImage");

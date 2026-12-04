@@ -390,9 +390,9 @@ body.locked .corner { visibility: hidden; }
 @keyframes spark { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(3); } }
 .date-card { width: min(82vw, 310px); margin: 4px auto 0; padding: 42px 25px; font-style: italic; }
 .date-card p { margin: 0; font-size: 24px; }
-.date-card strong { display: none; margin-top: 8px; font-size: 21px; font-weight: 600; }
+.date-card strong { display: none; margin-top: 8px; font-size: 32px; font-weight: 600; color: #fff0a7; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
 .date-card.complete p { font: 400 39px var(--script); color: var(--wine); }
-.date-card.complete strong { display: block; }
+.date-card.complete strong { display: block; color: #fff0a7; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
 .text-button { display: block; margin: 6px auto 0; padding: 8px 12px; border: 0; color: #f2dff7; background: transparent; font-style: italic; text-decoration: underline; cursor: pointer; }
 .text-button[hidden] { display: none; }
 .quote { margin: 20px auto 0; max-width: 330px; font: italic 600 23px/1.2 var(--serif); text-shadow: 0 2px 8px #000; }
