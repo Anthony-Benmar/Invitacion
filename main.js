@@ -9,14 +9,19 @@
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   const cover = document.querySelector("#cover");
   const wash = document.querySelector(".white-wash");
+  const invitation = document.querySelector("#invitation");
   const nextSectionButton = document.querySelector("#nextSection");
   const navigationSections = [...document.querySelectorAll("#invitation > section")];
   let opened = false;
 
+  function sectionTop(section) {
+    return section.getBoundingClientRect().top - invitation.getBoundingClientRect().top;
+  }
+
   function currentSectionIndex() {
     let activeIndex = 0;
     navigationSections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top <= innerHeight * .4) activeIndex = index;
+      if (sectionTop(section) <= invitation.clientHeight * .4) activeIndex = index;
     });
     return activeIndex;
   }
@@ -52,7 +57,7 @@
     html.classList.remove("locked");
     wash.classList.remove("active");
     cover.classList.add("is-hidden");
-    window.scrollTo(0, 0);
+    invitation.scrollTo({ top: 0, behavior: "instant" });
     revealVisible();
     updateNextSectionButton();
   }
@@ -87,7 +92,7 @@
       entry.target.classList.add("in");
       revealObserver.unobserve(entry.target);
     });
-  }, { threshold: .12, rootMargin: "0px 0px -5% 0px" });
+  }, { root: invitation, threshold: .12, rootMargin: "0px 0px -5% 0px" });
 
   function observeReveals() {
     revealElements.forEach((element) => revealObserver.observe(element));
@@ -95,7 +100,7 @@
 
   function revealVisible() {
     revealElements.forEach((element) => {
-      if (element.getBoundingClientRect().top < innerHeight * .94) element.classList.add("in");
+      if (sectionTop(element) < invitation.clientHeight * .94) element.classList.add("in");
     });
   }
 
@@ -109,9 +114,8 @@
   function updateFamily() {
     familyRaf = null;
     if (reducedMotion) return;
-    const rect = family.getBoundingClientRect();
-    const travel = rect.height - innerHeight;
-    const target = clamp(travel ? -rect.top / travel : 1);
+    const travel = family.offsetHeight - invitation.clientHeight;
+    const target = clamp(travel ? -sectionTop(family) / travel : 1);
     familyProgress += (target - familyProgress) * .18;
     familySteps.forEach((step, index) => {
       step.classList.toggle("on", familyProgress >= index * .28 + .06);
@@ -151,8 +155,8 @@
     dateButtons.forEach((button, index) => setTimeout(() => openDateFlower(button), reducedMotion ? 0 : index * 220));
   });
 
-  // Contador real hasta el evento, expresado en hora de Colombia.
-  const eventDate = new Date("2027-03-27T19:00:00-05:00").getTime();
+  // Contador hasta las 8:00 p. m. en Calca, Perú.
+  const eventDate = new Date("2026-12-20T20:00:00-05:00").getTime();
   const pad = (number) => String(number).padStart(2, "0");
   function updateCountdown() {
     const remaining = Math.max(0, eventDate - Date.now());
@@ -184,17 +188,6 @@
   viewer.addEventListener("close", () => {
     photoTrigger?.focus({ preventScroll: true });
   });
-
-  // Los capullos de la línea de tiempo florecen al cruzar el centro.
-  const timelineItems = [...document.querySelectorAll(".timeline-item")];
-  const timelineObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("lit");
-      timelineObserver.unobserve(entry.target);
-    });
-  }, { rootMargin: "-38% 0px -38% 0px" });
-  timelineItems.forEach((item) => timelineObserver.observe(item));
 
   // Recorrido Bézier de la flor, con cambio de escala y partículas ligeras.
   const wishStage = document.querySelector("#wishStage");
@@ -307,20 +300,20 @@
   nextSectionButton.addEventListener("click", () => {
     const nextSection = navigationSections[currentSectionIndex() + 1];
     if (!nextSection) return;
-    let target = nextSection.getBoundingClientRect().top + window.scrollY;
+    let target = sectionTop(nextSection) + invitation.scrollTop;
     if (nextSection === family && !reducedMotion) {
       transitionConsumed = true;
       scrollFlash.style.display = "none";
-      target += Math.max(0, family.offsetHeight - innerHeight) * .85;
+      target += Math.max(0, family.offsetHeight - invitation.clientHeight) * .85;
     }
     nextSectionButton.disabled = true;
-    window.scrollTo({ top: target, behavior: reducedMotion ? "auto" : "smooth" });
+    invitation.scrollTo({ top: target, behavior: reducedMotion ? "auto" : "smooth" });
     setTimeout(() => { nextSectionButton.disabled = false; }, reducedMotion ? 0 : 900);
   });
 
   function gateProgress() {
     const rect = gate.getBoundingClientRect();
-    return clamp((innerHeight - rect.top) / (rect.height + innerHeight));
+    return clamp((invitation.clientHeight - sectionTop(gate)) / (rect.height + invitation.clientHeight));
   }
 
   function drawTransition(progress) {
@@ -341,7 +334,7 @@
     if (progress >= .57) {
       transitionConsumed = true;
       scrollFlash.style.opacity = "1";
-      family.scrollIntoView({ behavior: "instant", block: "start" });
+      invitation.scrollTo({ top: sectionTop(family) + invitation.scrollTop, behavior: "instant" });
       setTimeout(() => { scrollFlash.style.opacity = "0"; }, 260);
       setTimeout(() => {
         scrollFlash.style.display = "none";
@@ -353,7 +346,7 @@
     if (!transitionRaf) transitionRaf = requestAnimationFrame(updateTransition);
   }
 
-  window.addEventListener("scroll", () => {
+  invitation.addEventListener("scroll", () => {
     queueFamilyUpdate();
     queueTransition();
     updateNextSectionButton();
