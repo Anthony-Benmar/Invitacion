@@ -297,17 +297,30 @@
   wishFlower.addEventListener("click", placeWish);
   wishButton.addEventListener("click", placeWish);
 
-  // La música empieza al abrir las puertas, respetando las restricciones móviles.
+  // La música empieza al cargar la página, respetando las restricciones móviles de autoplay.
   const backgroundMusic = document.querySelector("#backgroundMusic");
   const musicButton = document.querySelector("#musicButton");
   const musicStatus = document.querySelector("#musicStatus");
 
+  function tryStartMusic() {
+    const playPromise = backgroundMusic.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        musicStatus.textContent = "Toca la página para escuchar la música.";
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tryStartMusic, { once: true });
+  } else {
+    tryStartMusic();
+  }
+
+  document.addEventListener("click", tryStartMusic, { once: true });
+
   function startAmbient() {
-    backgroundMusic.play().catch((error) => {
-      if (error.name === "AbortError" && backgroundMusic.paused) return;
-      console.error("No se pudo reproducir la música:", error);
-      musicStatus.textContent = "No se pudo reproducir la música. Toca el botón para intentarlo de nuevo.";
-    });
+    tryStartMusic();
   }
 
   backgroundMusic.addEventListener("play", () => {
@@ -330,7 +343,11 @@
     else startAmbient();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && !backgroundMusic.paused) backgroundMusic.pause();
+    if (document.hidden) {
+      if (!backgroundMusic.paused) backgroundMusic.pause();
+    } else if (musicButton.getAttribute("aria-pressed") === "true") {
+      tryStartMusic();
+    }
   });
 
   // Destello de transición hacia el pergamino familiar.
