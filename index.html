@@ -203,7 +203,7 @@
       <article class="parchment rsvp-card reveal">
         <h2 class="script-heading">Confirma<br>tu asistencia</h2>
         <svg class="small-flourish"><use href="#sparkle"></use></svg>
-        <a class="primary-button" id="rsvpButton" href="https://wa.me/51946652164?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Naisa." target="_blank" rel="noopener">Confirmar asistencia</a>
+        <button class="primary-button" id="openRsvpDialog" type="button" aria-haspopup="dialog" aria-controls="rsvpDialog">Confirmar asistencia</button>
       </article>
     </section>
 
@@ -223,6 +223,31 @@
   <dialog id="photoViewer" class="photo-viewer">
     <button id="closeViewer" aria-label="Cerrar fotografía">×</button>
     <figure><img id="viewerImage" alt=""></figure>
+  </dialog>
+
+  <dialog id="rsvpDialog" class="rsvp-dialog" aria-labelledby="rsvpDialogTitle">
+    <form id="rsvpForm" class="rsvp-form" action="https://wa.me/51946652164" method="get" target="_blank" rel="noopener noreferrer">
+      <button class="dialog-close" id="closeRsvpDialog" type="button" aria-label="Cerrar formulario">×</button>
+      <p class="paper-label">Mis XV años</p>
+      <h2 class="rsvp-dialog-title" id="rsvpDialogTitle">Confirma tu asistencia</h2>
+      <label class="rsvp-field" for="guestName">Nombre completo
+        <input id="guestName" type="text" autocomplete="name" maxlength="100" required autofocus>
+      </label>
+      <fieldset class="attendance-fieldset">
+        <legend>¿Podrás acompañarnos?</legend>
+        <label><input type="radio" name="attendance" value="yes" required> Sí, asistiré</label>
+        <label><input type="radio" name="attendance" value="no"> No podré asistir</label>
+      </fieldset>
+      <label class="rsvp-field" id="guestCountGroup" for="guestCount" hidden>¿Cuántas personas asistirán, incluyéndote?
+        <input id="guestCount" type="number" min="1" step="1" inputmode="numeric">
+      </label>
+      <label class="rsvp-field" for="rsvpNote">Mensaje adicional <span>(opcional)</span>
+        <textarea id="rsvpNote" rows="3" maxlength="300" placeholder="Alergias o algún detalle que debamos saber"></textarea>
+      </label>
+      <input id="rsvpMessage" type="hidden" name="text">
+      <button class="primary-button rsvp-submit" type="submit">Enviar respuesta por WhatsApp</button>
+      <p class="rsvp-privacy">Se abrirá WhatsApp con tu respuesta lista para enviar. Esta página no guarda tus datos.</p>
+    </form>
   </dialog>
 
   <audio id="backgroundMusic" src="assets/musica.mp3?v=20261204" preload="metadata" loop></audio>

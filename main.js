@@ -189,6 +189,48 @@
     photoTrigger?.focus({ preventScroll: true });
   });
 
+  const rsvpDialog = document.querySelector("#rsvpDialog");
+  const rsvpForm = document.querySelector("#rsvpForm");
+  const guestName = document.querySelector("#guestName");
+  const guestCountGroup = document.querySelector("#guestCountGroup");
+  const guestCount = document.querySelector("#guestCount");
+
+  document.querySelector("#openRsvpDialog").addEventListener("click", () => rsvpDialog.showModal());
+  document.querySelector("#closeRsvpDialog").addEventListener("click", () => rsvpDialog.close());
+  rsvpDialog.addEventListener("click", (event) => {
+    if (event.target === rsvpDialog) rsvpDialog.close();
+  });
+  guestName.addEventListener("input", () => guestName.setCustomValidity(""));
+  rsvpForm.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      const willAttend = radio.value === "yes";
+      guestCountGroup.hidden = !willAttend;
+      guestCount.required = willAttend;
+      if (willAttend && !guestCount.value) guestCount.value = "1";
+    });
+  });
+  rsvpForm.addEventListener("submit", (event) => {
+    const fullName = guestName.value.trim();
+    if (!fullName) {
+      event.preventDefault();
+      guestName.setCustomValidity("Escribe tu nombre completo.");
+      guestName.reportValidity();
+      return;
+    }
+    const willAttend = rsvpForm.querySelector('input[name="attendance"]:checked').value === "yes";
+    const note = document.querySelector("#rsvpNote").value.trim();
+    const message = [
+      "Hola, quiero responder a la invitación de los XV de Naisa.",
+      `Nombre: ${fullName}.`,
+      willAttend
+        ? `Sí asistiré. Total de personas, incluyéndome: ${guestCount.value}.`
+        : "No podré asistir."
+    ];
+    if (note) message.push(`Mensaje adicional: ${note}`);
+    document.querySelector("#rsvpMessage").value = message.join("\n");
+  });
+  rsvpForm.addEventListener("formdata", (event) => event.formData.delete("attendance"));
+
   // Recorrido Bézier de la flor, con cambio de escala y partículas ligeras.
   const wishStage = document.querySelector("#wishStage");
   const wishFlower = document.querySelector("#wishFlower");

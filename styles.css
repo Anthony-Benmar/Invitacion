@@ -491,6 +491,34 @@ body.locked .corner { visibility: hidden; }
 .photo-viewer figure { height: 100%; display: grid; place-items: center; margin: 0; padding: 9px; background: #fffaf0; box-shadow: 0 20px 50px #000c; transform: rotate(-2deg); }
 .photo-viewer img { max-width: min(88vw, 420px); max-height: 74svh; object-fit: contain; }
 .photo-viewer button { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 15px; width: 44px; height: 44px; border: 1px solid #f5d98faa; border-radius: 50%; background: #2a1158c9; font-size: 26px; cursor: pointer; z-index: 2; }
+.rsvp-dialog {
+  width: min(92vw, 460px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  color: var(--cream);
+  background: linear-gradient(160deg, #4c1d7c, #1a0b35);
+  box-shadow: 0 20px 50px #000b;
+}
+.rsvp-dialog::backdrop { background: #090512d9; backdrop-filter: blur(6px); }
+.rsvp-form { position: relative; display: grid; gap: 13px; padding: 36px 26px 25px; }
+.dialog-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 1px solid #f5d98faa; border-radius: 50%; background: var(--purple-dark); font-size: 26px; cursor: pointer; }
+.rsvp-dialog .paper-label { justify-self: center; margin: 0; color: var(--gold-light); }
+.rsvp-dialog-title { margin: 0; color: var(--gold-light); font: 400 44px/1.05 var(--script); text-align: center; }
+.rsvp-field { display: grid; gap: 6px; font-size: 18px; text-align: left; }
+.rsvp-field span { font-size: 15px; }
+.rsvp-field input, .rsvp-field textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--gold); border-radius: 10px; color: var(--ink); background: #fffaf0; font: 16px var(--serif); }
+.rsvp-field textarea { min-height: 84px; resize: vertical; }
+.rsvp-field[hidden] { display: none; }
+.attendance-fieldset { display: grid; gap: 10px; margin: 0; padding: 10px 13px 13px; border: 1px solid var(--gold); border-radius: 12px; }
+.attendance-fieldset legend { padding: 0 7px; }
+.attendance-fieldset label { display: flex; align-items: center; gap: 10px; }
+.attendance-fieldset input { width: 18px; height: 18px; accent-color: var(--gold); }
+.rsvp-submit { width: 100%; margin-top: 3px; padding-inline: 12px; }
+.rsvp-privacy { margin: 0; color: var(--cream); font-size: 15px; text-align: center; }
 .navigation-dock {
   position: fixed;
   z-index: 100;
