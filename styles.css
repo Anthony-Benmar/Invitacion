@@ -296,7 +296,6 @@ body.locked #invitation { overflow: hidden; }
 .portrait-flower { position: absolute; width: 38%; color: #c95fbe; filter: drop-shadow(0 4px 5px #0008); }
 .pf-a { top: 1%; left: -7%; transform: rotate(-22deg); }
 .pf-b { top: 4%; right: -7%; transform: rotate(19deg); }
-.pf-c { left: 31%; bottom: -6%; transform: rotate(5deg); }
 @keyframes glow { 50% { transform: scale(1.08); opacity: .72; } }
 .script-name { margin: 5px 0 0; font: 400 clamp(66px, 20vw, 90px)/1 var(--script); text-shadow: 0 3px 9px #0008; }
 .lead { margin: 10px auto; font: italic 600 22px/1.2 var(--serif); color: #fff6df; text-shadow: 0 2px 8px #000; }
@@ -424,6 +423,8 @@ body.locked .corner { visibility: hidden; }
   transform: translateX(-50%);
 }
 .polaroid img { width: 100%; aspect-ratio: .92; object-fit: cover; }
+.p1 img { object-position: center top; }
+.p3 img { object-fit: contain; background: #f6eddb; }
 .p1 { left: 6%; top: 72px; transform: rotate(-5deg); }
 .p2 { right: 5%; top: 90px; transform: rotate(5deg); animation-delay: -1.7s; }
 .p3 { left: 28%; top: 285px; width: 47%; transform: rotate(-2deg); animation-delay: -3s; }
