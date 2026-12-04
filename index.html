@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09163d">
+  <meta name="theme-color" content="#180b32">
   <meta name="description" content="Invitación móvil a los XV años de Ximena.">
   <title>Mis XV · Ximena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261202-2">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body class="locked">
   <svg class="svg-defs" aria-hidden="true">
@@ -19,22 +19,22 @@
         <path d="m50 3 3.2 5.8L59 12l-5.8 3.2L50 21l-3.2-5.8L41 12l5.8-3.2Z" fill="currentColor"/>
       </symbol>
       <symbol id="flower" viewBox="0 0 100 100">
-        <g stroke="#cbd8ff" stroke-width="2">
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#f8faff"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#dfe7ff" transform="rotate(72 50 50)"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#f8faff" transform="rotate(144 50 50)"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#dfe7ff" transform="rotate(216 50 50)"/>
-          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#f8faff" transform="rotate(288 50 50)"/>
+        <g stroke="#74236f" stroke-width="2">
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#df82cf" transform="rotate(72 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd" transform="rotate(144 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#df82cf" transform="rotate(216 50 50)"/>
+          <ellipse cx="50" cy="26" rx="16" ry="25" fill="#c85fbd" transform="rotate(288 50 50)"/>
         </g>
-        <circle cx="50" cy="50" r="10" fill="#9fb4ef"/>
-        <circle cx="50" cy="50" r="4" fill="#fff"/>
+        <circle cx="50" cy="50" r="10" fill="#f0c55f"/>
+        <circle cx="50" cy="50" r="4" fill="#fff0a7"/>
       </symbol>
       <symbol id="bud" viewBox="0 0 70 110">
-        <path d="M35 106C29 77 30 49 36 27" stroke="#a9bbed" stroke-width="6" fill="none"/>
-        <path d="M35 67C16 59 9 39 20 28c21 6 26 20 15 39Z" fill="#f8faff" stroke="#cbd8ff" stroke-width="2"/>
-        <path d="M36 62C54 51 59 31 47 20c-20 8-22 27-11 42Z" fill="#dfe7ff" stroke="#cbd8ff" stroke-width="2"/>
-        <path d="M35 72C17 70 8 79 8 94c17 8 29-1 27-22Z" fill="#53699e"/>
-        <path d="M36 72C53 69 62 78 63 91c-14 9-27 2-27-19Z" fill="#7186bd"/>
+        <path d="M35 106C29 77 30 49 36 27" stroke="#8b6a29" stroke-width="6" fill="none"/>
+        <path d="M35 67C16 59 9 39 20 28c21 6 26 20 15 39Z" fill="#c45ab8" stroke="#74236f" stroke-width="2"/>
+        <path d="M36 62C54 51 59 31 47 20c-20 8-22 27-11 42Z" fill="#dd83cf" stroke="#74236f" stroke-width="2"/>
+        <path d="M35 72C17 70 8 79 8 94c17 8 29-1 27-22Z" fill="#4f7b3e"/>
+        <path d="M36 72C53 69 62 78 63 91c-14 9-27 2-27-19Z" fill="#658f4b"/>
       </symbol>
       <symbol id="music-note" viewBox="0 0 24 24">
         <path d="M9 18V5l11-2v13M9 8l11-2" fill="none" stroke="currentColor" stroke-width="1.7"/>
@@ -44,7 +44,7 @@
     </defs>
   </svg>
 
-  <!-- La carta se abre antes de mostrar la invitación. -->
+  <!-- Las puertas se abren antes de mostrar la invitación. -->
   <section id="cover" class="cover" aria-label="Portada de la invitación">
     <div class="cover-glow" aria-hidden="true"></div>
     <div class="phone-scene">
@@ -69,13 +69,17 @@
   </section>
   <div class="white-wash" aria-hidden="true"></div>
 
+  <!-- Decoración global fija. -->
   <div class="forest-background" aria-hidden="true">
-    <img src="assets/fondo-invitacion.jpg" alt="">
+    <span></span><span></span><span></span>
   </div>
   <div class="corner corner-tl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-tr" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-bl" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
   <div class="corner corner-br" aria-hidden="true"><svg><use href="#flower"></use></svg></div>
+  <div id="fireflies" class="fireflies" aria-hidden="true"></div>
+  <div id="scrollFlash" class="scroll-flash" aria-hidden="true"></div>
+
   <main id="invitation">
     <section class="scene hero" id="hero">
       <p class="eyebrow gold reveal">Mis XV años</p>
@@ -93,6 +97,9 @@
       <p class="lead reveal">Quiero invitarte a celebrar<br>conmigo mis quince años</p>
       <div class="date-pill reveal">Sábado 27 de marzo de 2027</div>
     </section>
+
+    <!-- Transición entre la bienvenida y el pergamino. -->
+    <div id="lightGate" class="light-gate" aria-hidden="true"></div>
 
     <section class="family" id="family">
       <div class="family-sticky">
@@ -236,7 +243,7 @@
       <article class="parchment rsvp-card reveal">
         <h2 class="script-heading">Confirma<br>tu asistencia</h2>
         <svg class="small-flourish"><use href="#sparkle"></use></svg>
-        <button class="primary-button" id="openRsvpDialog" type="button" aria-haspopup="dialog" aria-controls="rsvpDialog">Confirmar asistencia</button>
+        <a class="primary-button" id="rsvpButton" href="https://wa.me/573000000000?text=Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Ximena" target="_blank" rel="noopener">Confirmar asistencia</a>
         <small>Por favor confirma antes del 19 de enero</small>
       </article>
     </section>
@@ -263,37 +270,12 @@
     <figure><img id="viewerImage" alt=""></figure>
   </dialog>
 
-  <dialog id="rsvpDialog" class="rsvp-dialog" aria-labelledby="rsvpDialogTitle">
-    <form id="rsvpForm" class="rsvp-form" data-whatsapp-url="https://wa.me/573000000000">
-      <button class="dialog-close" id="closeRsvpDialog" type="button" aria-label="Cerrar formulario">×</button>
-      <p class="paper-label">Mis XV años</p>
-      <h2 class="rsvp-dialog-title" id="rsvpDialogTitle">Confirma tu asistencia</h2>
-      <p class="rsvp-dialog-intro">Por favor responde antes del 19 de enero.</p>
-      <label class="rsvp-field" for="guestName">Nombre completo
-        <input id="guestName" name="guestName" type="text" autocomplete="name" maxlength="100" required autofocus>
-      </label>
-      <fieldset class="attendance-fieldset">
-        <legend>¿Podrás acompañarnos?</legend>
-        <label><input type="radio" name="attendance" value="yes" required> Sí, asistiré</label>
-        <label><input type="radio" name="attendance" value="no" required> No podré asistir</label>
-      </fieldset>
-      <label class="rsvp-field" id="guestCountGroup" for="guestCount" hidden>¿Cuántas personas asistirán, incluyéndote?
-        <input id="guestCount" name="guestCount" type="number" min="1" step="1" inputmode="numeric">
-      </label>
-      <label class="rsvp-field" for="rsvpNote">Mensaje adicional <span>(opcional)</span>
-        <textarea id="rsvpNote" name="rsvpNote" rows="3" maxlength="300" placeholder="Alergias o algún detalle que debamos saber"></textarea>
-      </label>
-      <button class="primary-button rsvp-submit" type="submit">Enviar confirmación por WhatsApp</button>
-      <p class="rsvp-privacy">Se abrirá WhatsApp con tu respuesta lista. No guardamos tus datos en esta página.</p>
-    </form>
-  </dialog>
-
-  <audio id="backgroundMusic" src="assets/musica.mp3" preload="metadata" loop></audio>
+  <audio id="backgroundMusic" src="assets/musica.mp3?v=20261204" preload="metadata" loop></audio>
   <p id="musicStatus" class="music-status" role="status"></p>
   <button id="musicButton" class="music-button" aria-label="Activar música" aria-pressed="false">
     <svg><use href="#music-note"></use></svg>
   </button>
 
-  <script src="main.js?v=20261202-2"></script>
+  <script src="main.js"></script>
 </body>
 </html>

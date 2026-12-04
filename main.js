@@ -1,5 +1,5 @@
 // Inicialización principal de la invitación. Todas las animaciones son nativas:
-// IntersectionObserver, requestAnimationFrame, Canvas 2D y CSS transitions.
+// IntersectionObserver, requestAnimationFrame y CSS transitions.
 (() => {
   "use strict";
 
@@ -10,8 +10,7 @@
   const cover = document.querySelector("#cover");
   const wash = document.querySelector(".white-wash");
   const nextSectionButton = document.querySelector("#nextSection");
-  const navigationSections = ["#hero", "#family", "#countdownScene", "#history", "#places", "#itinerary", "#details", "#wishes", "#rsvp", "#closing"]
-    .map((selector) => document.querySelector(selector));
+  const navigationSections = [...document.querySelectorAll("#invitation > section")];
   let opened = false;
 
   function currentSectionIndex() {
@@ -26,16 +25,25 @@
     nextSectionButton.hidden = currentSectionIndex() >= navigationSections.length - 1;
   }
 
-  nextSectionButton.addEventListener("click", () => {
-    const nextSection = navigationSections[currentSectionIndex() + 1];
-    if (!nextSection) return;
-    nextSectionButton.disabled = true;
-    nextSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-    setTimeout(() => { nextSectionButton.disabled = false; }, reducedMotion ? 0 : 900);
-  });
-
   function vibrate(pattern) {
     if ("vibrate" in navigator) navigator.vibrate(pattern);
+  }
+
+  function createFireflies() {
+    if (reducedMotion) return;
+    const root = document.querySelector("#fireflies");
+    for (let index = 0; index < 18; index += 1) {
+      const light = document.createElement("i");
+      light.className = "firefly";
+      light.style.setProperty("--x", `${8 + Math.random() * 84}%`);
+      light.style.setProperty("--y", `${10 + Math.random() * 80}%`);
+      light.style.setProperty("--size", `${6 + Math.random() * 8}px`);
+      light.style.setProperty("--dx", `${-35 + Math.random() * 70}px`);
+      light.style.setProperty("--dy", `${-45 + Math.random() * 90}px`);
+      light.style.setProperty("--duration", `${9 + Math.random() * 9}s`);
+      light.style.setProperty("--delay", `${-Math.random() * 16}s`);
+      root.append(light);
+    }
   }
 
   // Las puertas se abren antes del fundido hacia la invitación.
@@ -89,6 +97,34 @@
     revealElements.forEach((element) => {
       if (element.getBoundingClientRect().top < innerHeight * .94) element.classList.add("in");
     });
+  }
+
+  // Pergamino familiar sticky: el capullo florece según el progreso vertical.
+  const family = document.querySelector("#family");
+  const familySteps = [...document.querySelectorAll(".family-step")];
+  const familyFlower = document.querySelector("#familyFlower");
+  let familyRaf = null;
+  let familyProgress = 0;
+
+  function updateFamily() {
+    familyRaf = null;
+    if (reducedMotion) return;
+    const rect = family.getBoundingClientRect();
+    const travel = rect.height - innerHeight;
+    const target = clamp(travel ? -rect.top / travel : 1);
+    familyProgress += (target - familyProgress) * .18;
+    familySteps.forEach((step, index) => {
+      step.classList.toggle("on", familyProgress >= index * .28 + .06);
+    });
+    const flowerAmount = clamp((familyProgress - .5) / .3);
+    familyFlower.style.opacity = flowerAmount;
+    familyFlower.style.transform = `scale(${.55 + flowerAmount * .45}) rotate(${flowerAmount * 12}deg)`;
+    familyFlower.classList.toggle("open", flowerAmount > .9);
+    if (Math.abs(target - familyProgress) > .001) familyRaf = requestAnimationFrame(updateFamily);
+  }
+
+  function queueFamilyUpdate() {
+    if (!familyRaf) familyRaf = requestAnimationFrame(updateFamily);
   }
 
   // Las tres flores revelan fecha/día de manera progresiva.
@@ -147,51 +183,6 @@
   });
   viewer.addEventListener("close", () => {
     photoTrigger?.focus({ preventScroll: true });
-  });
-
-  const rsvpDialog = document.querySelector("#rsvpDialog");
-  const rsvpForm = document.querySelector("#rsvpForm");
-  const guestCountGroup = document.querySelector("#guestCountGroup");
-  const guestCount = document.querySelector("#guestCount");
-
-  document.querySelector("#openRsvpDialog").addEventListener("click", () => rsvpDialog.showModal());
-  document.querySelector("#closeRsvpDialog").addEventListener("click", () => rsvpDialog.close());
-  rsvpDialog.addEventListener("click", (event) => {
-    if (event.target === rsvpDialog) rsvpDialog.close();
-  });
-
-  rsvpForm.querySelectorAll('input[name="attendance"]').forEach((radio) => {
-    radio.addEventListener("change", () => {
-      const willAttend = radio.value === "yes";
-      guestCountGroup.hidden = !willAttend;
-      guestCount.required = willAttend;
-      guestCount.value = willAttend ? "1" : "";
-    });
-  });
-
-  rsvpForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(rsvpForm);
-    const fullName = String(formData.get("guestName")).trim();
-    const attendance = formData.get("attendance");
-    const count = String(formData.get("guestCount") || "");
-    const note = String(formData.get("rsvpNote") || "").trim();
-    const message = [
-      "Hola, quiero responder a la invitación de los XV de Ximena.",
-      `Nombre: ${fullName}.`,
-      attendance === "yes"
-        ? `Sí asistiré con ${count} ${count === "1" ? "persona" : "personas"}.`
-        : "No podré asistir."
-    ];
-    if (note) message.push(`Mensaje adicional: ${note}`);
-
-    const whatsappUrl = new URL(rsvpForm.dataset.whatsappUrl);
-    whatsappUrl.searchParams.set("text", message.join("\n"));
-    window.open(whatsappUrl.toString(), "_blank", "noopener,noreferrer");
-    rsvpDialog.close();
-    rsvpForm.reset();
-    guestCountGroup.hidden = true;
-    guestCount.required = false;
   });
 
   // Los capullos de la línea de tiempo florecen al cruzar el centro.
@@ -307,9 +298,72 @@
     if (document.hidden && !backgroundMusic.paused) backgroundMusic.pause();
   });
 
+  // Destello de transición hacia el pergamino familiar.
+  const gate = document.querySelector("#lightGate");
+  const scrollFlash = document.querySelector("#scrollFlash");
+  let transitionRaf = null;
+  let transitionConsumed = false;
+
+  nextSectionButton.addEventListener("click", () => {
+    const nextSection = navigationSections[currentSectionIndex() + 1];
+    if (!nextSection) return;
+    let target = nextSection.getBoundingClientRect().top + window.scrollY;
+    if (nextSection === family && !reducedMotion) {
+      transitionConsumed = true;
+      scrollFlash.style.display = "none";
+      target += Math.max(0, family.offsetHeight - innerHeight) * .85;
+    }
+    nextSectionButton.disabled = true;
+    window.scrollTo({ top: target, behavior: reducedMotion ? "auto" : "smooth" });
+    setTimeout(() => { nextSectionButton.disabled = false; }, reducedMotion ? 0 : 900);
+  });
+
+  function gateProgress() {
+    const rect = gate.getBoundingClientRect();
+    return clamp((innerHeight - rect.top) / (rect.height + innerHeight));
+  }
+
+  function drawTransition(progress) {
+    scrollFlash.style.display = "block";
+    const white = clamp((progress - .36) / .2);
+    scrollFlash.style.opacity = white * white * (3 - 2 * white);
+  }
+
+  function updateTransition() {
+    transitionRaf = null;
+    if (reducedMotion || body.classList.contains("locked") || transitionConsumed) return;
+    const progress = gateProgress();
+    if (progress <= .002) {
+      scrollFlash.style.display = "none";
+      return;
+    }
+    drawTransition(progress);
+    if (progress >= .57) {
+      transitionConsumed = true;
+      scrollFlash.style.opacity = "1";
+      family.scrollIntoView({ behavior: "instant", block: "start" });
+      setTimeout(() => { scrollFlash.style.opacity = "0"; }, 260);
+      setTimeout(() => {
+        scrollFlash.style.display = "none";
+      }, 1900);
+    }
+  }
+
+  function queueTransition() {
+    if (!transitionRaf) transitionRaf = requestAnimationFrame(updateTransition);
+  }
+
   window.addEventListener("scroll", () => {
+    queueFamilyUpdate();
+    queueTransition();
     updateNextSectionButton();
   }, { passive: true });
+  window.addEventListener("resize", () => {
+    queueFamilyUpdate();
+    queueTransition();
+    updateNextSectionButton();
+  });
 
+  createFireflies();
   observeReveals();
 })();
