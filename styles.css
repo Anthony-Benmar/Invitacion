@@ -233,10 +233,10 @@ body.locked #invitation { overflow: hidden; }
 .scene {
   position: relative;
   overflow: clip;
-  padding: calc(74px + env(safe-area-inset-top)) 24px 96px;
+  padding: calc(40px + env(safe-area-inset-top)) 24px 96px;
   text-align: center;
 }
-.hero { min-height: var(--content-height); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 56px; padding-bottom: max(36px, env(safe-area-inset-bottom)); }
+.hero { min-height: var(--content-height); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 56px; padding-bottom: 12px; }
 .eyebrow { margin: 0; font: italic 600 38px/1 var(--serif); }
 .flourish, .small-flourish { width: min(70%, 270px); height: 24px; color: #d8aa56; margin: 8px auto 12px; }
 .small-flourish { width: 68%; height: 17px; margin: 6px auto 8px; }
