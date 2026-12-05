@@ -145,15 +145,11 @@
     if (datesOpened === dateButtons.length) {
       datePrompt.textContent = "¡Te espero!";
       dateCard.classList.add("complete");
-      document.querySelector("#revealDate").hidden = true;
       vibrate([15, 45, 15]);
     }
   }
 
   dateButtons.forEach((button) => button.addEventListener("click", () => openDateFlower(button)));
-  document.querySelector("#revealDate").addEventListener("click", () => {
-    dateButtons.forEach((button, index) => setTimeout(() => openDateFlower(button), reducedMotion ? 0 : index * 220));
-  });
 
   // Galería con <dialog> y restauración automática del foco.
   const viewer = document.querySelector("#photoViewer");
