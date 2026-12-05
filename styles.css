@@ -41,40 +41,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold-light); ou
   background-clip: text;
 }
 
-/* Fondo de bosque creado con capas locales, sin copiar assets remotos. */
+/* Fondo sólido morado para toda la invitación. */
 .forest-background {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 18% 20%, #4c206d88 0 7%, transparent 23%),
-    radial-gradient(circle at 82% 27%, #2b1652 0 8%, transparent 30%),
-    linear-gradient(180deg, #21103c 0%, #140a28 47%, #090512 100%);
+  background: #4c1d7c;
 }
-.forest-background::after {
-  content: "";
-  position: absolute;
-  inset: 42% -10% -8%;
-  opacity: .8;
-  background:
-    radial-gradient(ellipse at 10% 80%, #142b26 0 10%, transparent 11%),
-    radial-gradient(ellipse at 90% 75%, #0e2822 0 15%, transparent 16%),
-    repeating-linear-gradient(68deg, transparent 0 24px, #17302555 25px 29px, transparent 30px 55px);
-}
-.forest-background span {
-  position: absolute;
-  bottom: -7%;
-  width: 19%;
-  height: 58%;
-  border-radius: 50% 50% 0 0;
-  background: linear-gradient(90deg, #07120e, #142a22, #07120e);
-  filter: blur(2px);
-  clip-path: polygon(50% 0, 67% 27%, 59% 27%, 76% 47%, 66% 46%, 87% 69%, 59% 65%, 59% 100%, 41% 100%, 41% 65%, 13% 69%, 34% 46%, 24% 47%, 41% 27%, 33% 27%);
-}
-.forest-background span:nth-child(1) { left: -4%; }
-.forest-background span:nth-child(2) { left: 15%; height: 47%; }
-.forest-background span:nth-child(3) { right: -4%; height: 62%; }
 
 .cover {
   position: fixed;
