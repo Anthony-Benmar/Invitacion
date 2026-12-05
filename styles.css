@@ -302,12 +302,12 @@ body.locked .corner { visibility: hidden; }
 
 .family { position: relative; height: calc(var(--content-height) * 2); padding: 0; }
 .family-sticky { position: sticky; top: 0; height: var(--content-height); display: grid; place-items: center; padding: 82px 24px 25px; }
-.family-parchment { position: relative; width: min(85vw, 350px); min-height: 520px; padding: 70px 40px 80px; display: flex; flex-direction: column; justify-content: center; }
-.family-step { opacity: 0; transform: translateY(8px); transition: .55s ease; }
+.family-parchment { position: relative; width: min(85vw, 350px); min-height: 520px; padding: 40px 40px 60px; display: flex; flex-direction: column; justify-content: center; }
+.family-step { opacity: 0; transform: translateY(8px); transition: .55s ease; margin: 2px 0; }
 .family-step.on { opacity: 1; transform: none; }
-.family-step h2 { margin: 0 0 2px; font-size: 25px; line-height: 1.14; font-style: italic; }
-.family-step p { margin: 3px; font-size: 23px; line-height: 1.08; font-style: italic; }
-.family-step .paper-label { display: inline-block; margin: 6px 0; padding: 4px 20px; border: 1px solid #bd8c35; border-radius: 12px; background: #f6e4b5; font-size: 21px; }
+.family-step h2 { margin: 0 0 1px; font-size: 25px; line-height: 1.14; font-style: italic; }
+.family-step p { margin: 2px 0; font-size: 23px; line-height: 1.08; font-style: italic; }
+.family-step .paper-label { display: inline-block; margin: 4px 0 2px; padding: 4px 20px; border: 1px solid #bd8c35; border-radius: 12px; background: #f6e4b5; font-size: 21px; }
 .blooming-flower { position: absolute; left: 6px; bottom: 6px; width: 44px; height: 44px; transform: scale(.6); opacity: 0; transition: transform .5s, opacity .5s; }
 .blooming-flower.open { transform: none; opacity: 1; }
 .braid {
