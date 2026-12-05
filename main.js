@@ -289,18 +289,17 @@
     const playPromise = backgroundMusic.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
-        musicStatus.textContent = "Toca la página para escuchar la música.";
+        musicStatus.textContent = "Toca para escuchar la música.";
       });
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", tryStartMusic, { once: true });
-  } else {
-    tryStartMusic();
-  }
+  // Intentar reproducir inmediatamente
+  tryStartMusic();
 
+  // Si falla, reproducir con el primer clic/touch
   document.addEventListener("click", tryStartMusic, { once: true });
+  document.addEventListener("touchstart", tryStartMusic, { once: true });
 
   function startAmbient() {
     tryStartMusic();
