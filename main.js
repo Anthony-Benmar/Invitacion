@@ -67,7 +67,7 @@
     opened = true;
     vibrate(16);
     cover.classList.add("opening");
-    startAmbient();
+    try { startAmbient(); } catch (error) { /* la música no debe bloquear la apertura */ }
 
     if (reducedMotion) {
       cover.classList.add("is-hidden");
