@@ -282,13 +282,12 @@
   // La música empieza al cargar la página, respetando las restricciones móviles de autoplay.
   const backgroundMusic = document.querySelector("#backgroundMusic");
   const musicButton = document.querySelector("#musicButton");
-  const musicStatus = document.querySelector("#musicStatus");
 
   function tryStartMusic() {
     const playPromise = backgroundMusic.play();
     if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        musicStatus.textContent = "Toca para escuchar la música.";
+      playPromise.catch((error) => {
+        console.info("El navegador no permitió la reproducción automática.", error);
       });
     }
   }
@@ -297,7 +296,6 @@
   tryStartMusic();
 
   backgroundMusic.addEventListener("play", () => {
-    musicStatus.textContent = "";
     musicButton.classList.add("on");
     musicButton.setAttribute("aria-pressed", "true");
     musicButton.setAttribute("aria-label", "Pausar música");
@@ -308,7 +306,7 @@
     musicButton.setAttribute("aria-label", "Activar música");
   });
   backgroundMusic.addEventListener("error", () => {
-    musicStatus.textContent = "No se pudo cargar la música.";
+    console.error("No se pudo cargar la música.", backgroundMusic.error);
   });
 
   musicButton.addEventListener("click", () => {

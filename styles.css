@@ -545,16 +545,6 @@ body.locked .navigation-dock { visibility: hidden; pointer-events: none; }
 .next-section-button span { font-size: 21px; line-height: 1; }
 .next-section-button:disabled { opacity: .7; cursor: wait; }
 .next-section-button[hidden] { display: none; }
-.music-status { grid-column: 1 / -1; grid-row: 1; margin: 0; }
-.music-status:empty { display: none; }
-.music-status:not(:empty) {
-  padding: 6px 10px;
-  color: var(--cream);
-  background: #2a1158;
-  border-radius: 10px;
-  font-size: 16px;
-  text-align: center;
-}
 .fireflies { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .firefly { position: absolute; width: var(--size); height: var(--size); left: var(--x); top: var(--y); border-radius: 50%; background: radial-gradient(circle, #fffbdc, #ffd268 35%, transparent 70%); opacity: 0; animation: firefly var(--duration) ease-in-out var(--delay) infinite; }
 @keyframes firefly {
