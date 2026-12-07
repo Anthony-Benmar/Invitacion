@@ -85,7 +85,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold-light); ou
   pointer-events: none;
 }
 .cover-title p { margin: 0; font: italic 600 clamp(25px, 8cqw, 36px) var(--serif); color: var(--gold-light); }
-.cover-title h1 { margin: 0; font: 400 clamp(58px, 23cqw, 105px)/1 var(--script); color: var(--gold-light); }
+.cover-title h1 { margin: 0; font: 400 clamp(58px, 23cqw, 105px)/1.25 var(--script); color: var(--gold-light); }
 .door {
   position: absolute;
   z-index: 3;
@@ -271,7 +271,7 @@ body.locked #invitation { overflow: hidden; }
 .pf-a { top: 1%; left: -7%; transform: rotate(-22deg); }
 .pf-b { top: 4%; right: -7%; transform: rotate(19deg); }
 @keyframes glow { 50% { transform: scale(1.08); opacity: .72; } }
-.script-name { margin: 5px 0 0; font: 400 clamp(66px, 20vw, 90px)/1 var(--script); text-shadow: 0 3px 9px #0008; }
+.script-name { margin: 5px 0 0; font: 400 clamp(66px, 20vw, 90px)/1.25 var(--script); text-shadow: 0 3px 9px #0008; }
 .lead { margin: 10px auto; font: italic 600 22px/1.2 var(--serif); color: #fff6df; text-shadow: 0 2px 8px #000; }
 .date-pill {
   margin-top: 8px;

@@ -67,7 +67,6 @@
     opened = true;
     vibrate(16);
     cover.classList.add("opening");
-    try { startAmbient(); } catch (error) { /* la música no debe bloquear la apertura */ }
 
     if (reducedMotion) {
       cover.classList.add("is-hidden");
@@ -297,14 +296,6 @@
   // Intentar reproducir inmediatamente
   tryStartMusic();
 
-  // Si falla, reproducir con el primer clic/touch
-  document.addEventListener("click", tryStartMusic, { once: true });
-  document.addEventListener("touchstart", tryStartMusic, { once: true });
-
-  function startAmbient() {
-    tryStartMusic();
-  }
-
   backgroundMusic.addEventListener("play", () => {
     musicStatus.textContent = "";
     musicButton.classList.add("on");
@@ -322,7 +313,7 @@
 
   musicButton.addEventListener("click", () => {
     if (!backgroundMusic.paused) backgroundMusic.pause();
-    else startAmbient();
+    else tryStartMusic();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
